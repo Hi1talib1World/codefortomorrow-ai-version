@@ -342,6 +342,61 @@ const HomeHubScreen: React.FC<HomeHubScreenProps> = ({ onNavigate, currentUser, 
 
         if (suggestedPaths.length === 0) return null;
 
+        const bannerGradients: Record<string, { bg: string; glow: string }> = {
+            ai_engineering: {
+                bg: 'from-rose-200 via-red-100 to-amber-100 dark:from-rose-950/70 dark:via-red-950/50 dark:to-amber-950/50',
+                glow: 'from-rose-400/35 to-amber-300/25',
+            },
+            block_coding: {
+                bg: 'from-sky-200 via-blue-100 to-indigo-100 dark:from-sky-950/70 dark:via-blue-950/50 dark:to-indigo-950/55',
+                glow: 'from-sky-400/35 to-indigo-400/25',
+            },
+            python: {
+                bg: 'from-blue-200 via-sky-100 to-amber-100 dark:from-blue-950/70 dark:via-sky-950/50 dark:to-amber-950/45',
+                glow: 'from-blue-400/30 to-amber-400/30',
+            },
+            javascript: {
+                bg: 'from-yellow-200 via-amber-100 to-orange-100 dark:from-yellow-900/50 dark:via-amber-950/45 dark:to-orange-950/45',
+                glow: 'from-yellow-400/40 to-orange-300/25',
+            },
+            lua: {
+                bg: 'from-indigo-200 via-blue-100 to-violet-100 dark:from-indigo-950/75 dark:via-blue-950/55 dark:to-violet-950/55',
+                glow: 'from-indigo-400/35 to-blue-400/25',
+            },
+            web_dev: {
+                bg: 'from-orange-200 via-rose-100 to-amber-100 dark:from-orange-950/70 dark:via-rose-950/45 dark:to-amber-950/45',
+                glow: 'from-orange-400/35 to-rose-400/25',
+            },
+            go: {
+                bg: 'from-cyan-200 via-sky-100 to-teal-100 dark:from-cyan-950/70 dark:via-sky-950/50 dark:to-teal-950/50',
+                glow: 'from-cyan-400/35 to-teal-300/25',
+            },
+            rust: {
+                bg: 'from-amber-200 via-orange-100 to-stone-200 dark:from-amber-950/65 dark:via-orange-950/50 dark:to-stone-900/60',
+                glow: 'from-orange-500/30 to-amber-400/20',
+            },
+            kotlin: {
+                bg: 'from-violet-200 via-purple-100 to-orange-100 dark:from-violet-950/70 dark:via-purple-950/50 dark:to-orange-950/45',
+                glow: 'from-purple-400/35 to-orange-300/25',
+            },
+            swift: {
+                bg: 'from-orange-200 via-red-100 to-pink-100 dark:from-orange-950/65 dark:via-red-950/50 dark:to-pink-950/45',
+                glow: 'from-orange-400/35 to-rose-400/25',
+            },
+            php: {
+                bg: 'from-indigo-200 via-violet-100 to-slate-100 dark:from-indigo-950/70 dark:via-violet-950/50 dark:to-slate-900/60',
+                glow: 'from-indigo-400/30 to-violet-400/25',
+            },
+            ruby: {
+                bg: 'from-red-200 via-rose-100 to-pink-100 dark:from-red-950/70 dark:via-rose-950/50 dark:to-pink-950/45',
+                glow: 'from-red-400/35 to-pink-400/25',
+            },
+            default: {
+                bg: 'from-slate-200 via-blue-100 to-indigo-100 dark:from-slate-800 dark:via-blue-950/50 dark:to-indigo-950/50',
+                glow: 'from-blue-400/25 to-indigo-400/25',
+            },
+        };
+
         return (
             <div className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -353,6 +408,7 @@ const HomeHubScreen: React.FC<HomeHubScreenProps> = ({ onNavigate, currentUser, 
                         const completionPercent = totalLessons > 0 ? Math.round((completedLessonsCount / totalLessons) * 100) : 0;
                         
                         const isEmoji = !path.icon.startsWith('/');
+                        const gradient = bannerGradients[path.id] || bannerGradients.default;
 
                         return (
                             <div
@@ -363,9 +419,13 @@ const HomeHubScreen: React.FC<HomeHubScreenProps> = ({ onNavigate, currentUser, 
                                 onClick={() => navigate(`/dashboard/learn/${path.id}`)}
                                 className="group bg-white dark:bg-slate-800 rounded-3xl overflow-hidden shadow-sm hover:shadow-md transition-all border border-slate-200 dark:border-slate-700 text-left cursor-pointer flex flex-col justify-between h-full"
                             >
-                                <div className="aspect-[16/10] w-full bg-slate-50 dark:bg-slate-900/50 flex items-center justify-center relative overflow-hidden">
-                                    <div className="absolute inset-0 opacity-0 group-hover:opacity-100 bg-gradient-to-br from-[#FBBF24]/5 to-brand-500/5 transition-opacity duration-300"></div>
-                                    <div className="w-16 h-16 rounded-2xl bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 flex items-center justify-center shadow-sm transform group-hover:scale-110 transition-transform duration-500">
+                                <div className={`aspect-[16/10] w-full bg-gradient-to-br ${gradient.bg} flex items-center justify-center relative overflow-hidden`}>
+                                    {/* Subtle ambient glow orb */}
+                                    <div className={`absolute -top-6 -right-6 w-28 h-28 rounded-full bg-gradient-to-br ${gradient.glow} blur-2xl opacity-75 group-hover:opacity-100 group-hover:scale-125 transition-all duration-500 pointer-events-none`}></div>
+                                    <div className="absolute -bottom-8 -left-6 w-24 h-24 rounded-full bg-white/40 dark:bg-white/5 blur-2xl pointer-events-none"></div>
+                                    {/* Delicate radial dot texture */}
+                                    <div className="absolute inset-0 opacity-[0.14] dark:opacity-[0.10] bg-[radial-gradient(#0f172a_1px,transparent_1px)] dark:bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:14px_14px] pointer-events-none"></div>
+                                    <div className="relative z-10 w-16 h-16 rounded-2xl bg-white/95 dark:bg-slate-900/90 backdrop-blur-sm border border-white/80 dark:border-slate-700/80 flex items-center justify-center shadow-md transform group-hover:scale-110 transition-transform duration-500">
                                         {isEmoji ? (
                                             <span className="text-3xl select-none">{path.icon}</span>
                                         ) : (
@@ -486,43 +546,9 @@ const HomeHubScreen: React.FC<HomeHubScreenProps> = ({ onNavigate, currentUser, 
 
                     {renderLastCourseVisited()}
 
-                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                        {/* Brain Training Section */}
-                        <div className="lg:col-span-2 space-y-6">
-                            <div className="space-y-4">
-                                <h2 className="text-base font-black text-[#111827] dark:text-indigo-200 uppercase tracking-wide">{t('brain_training')}</h2>
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                    <button onClick={() => navigate('/brain-training')} className="group bg-white dark:bg-slate-800 rounded-3xl overflow-hidden shadow-sm hover:shadow-md transition-all border border-slate-200 dark:border-slate-700 text-left cursor-pointer">
-                                        <div className="aspect-[16/10] overflow-hidden bg-slate-100 dark:bg-slate-700">
-                                            <img src="/brain_training_challenges.png" alt="Challenges" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                                        </div>
-                                        <div className="p-4 flex items-center justify-between">
-                                            <div>
-                                                <p className="text-[10px] font-bold text-[#EA4335] uppercase">{t('brain_training')}</p>
-                                                <p className="text-sm font-bold text-slate-800 dark:text-slate-200">{t('brain_training_challenges')}</p>
-                                            </div>
-                                            <div className="w-8 h-8 rounded-full border border-slate-200 dark:border-slate-600 flex items-center justify-center text-slate-500 dark:text-slate-400 group-hover:bg-[#111827] group-hover:text-white group-hover:border-[#111827] transition-all shadow-sm">
-                                                <span className="text-lg">→</span>
-                                            </div>
-                                        </div>
-                                    </button>
-                                    <button onClick={() => navigate('/brain-training')} className="group bg-white dark:bg-slate-800 rounded-3xl overflow-hidden shadow-sm hover:shadow-md transition-all border border-slate-200 dark:border-slate-700 text-left cursor-pointer">
-                                        <div className="aspect-[16/10] overflow-hidden bg-slate-100 dark:bg-slate-700">
-                                            <img src="/brain_training_workouts.png" alt="Workouts" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                                        </div>
-                                        <div className="p-4 flex items-center justify-between">
-                                            <div>
-                                                <p className="text-[10px] font-bold text-[#EA4335] uppercase">{t('brain_training')}</p>
-                                                <p className="text-sm font-bold text-slate-800 dark:text-slate-200">{t('brain_training_workouts')}</p>
-                                            </div>
-                                            <div className="w-8 h-8 rounded-full border border-slate-200 dark:border-slate-600 flex items-center justify-center text-slate-500 dark:text-slate-400 group-hover:bg-[#111827] group-hover:text-white group-hover:border-[#111827] transition-all shadow-sm">
-                                                <span className="text-lg">→</span>
-                                            </div>
-                                        </div>
-                                    </button>
-                                </div>
-                            </div>
-
+                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+                        {/* Main Left Column */}
+                        <div className="lg:col-span-2 space-y-8">
                             {/* Suggested Courses */}
                             <div className="space-y-4">
                                 <h2 className="text-base font-black text-[#111827] dark:text-indigo-200 uppercase tracking-wide">
@@ -530,9 +556,174 @@ const HomeHubScreen: React.FC<HomeHubScreenProps> = ({ onNavigate, currentUser, 
                                 </h2>
                                 {renderSuggestedCourses()}
                             </div>
+
+                            {/* Math Games Section */}
+                            <div className="space-y-4">
+                                <h2 className={`text-base font-black text-[#111827] dark:text-indigo-200 uppercase tracking-wide ${isAr ? 'text-right' : 'text-left'}`}>
+                                    {isAr ? 'ألعاب الرياضيات التفاعلية' : isFr ? 'Jeux de Mathématiques' : 'Math Games'}
+                                </h2>
+                                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                                    <button 
+                                        id="btn-math-pick"
+                                        data-agent-track="math_pick_play"
+                                        data-sync-metric="math_game_select"
+                                        onClick={() => navigate('/dashboard/learn/math')} 
+                                        className="group bg-white dark:bg-slate-800 rounded-3xl overflow-hidden shadow-sm hover:shadow-md transition-all border border-slate-200 dark:border-slate-700 text-left cursor-pointer"
+                                        dir={isAr ? 'rtl' : 'ltr'}
+                                    >
+                                        <div className="aspect-[16/10] bg-slate-50 dark:bg-slate-900/50 flex items-center justify-center p-8">
+                                            <div className="grid grid-cols-2 gap-2 transform group-hover:scale-105 transition-transform">
+                                                <div className="w-10 h-10 bg-[#111827] rounded-lg flex items-center justify-center text-white font-bold text-lg">＋</div>
+                                                <div className="w-10 h-10 bg-[#EA4335] rounded-lg flex items-center justify-center text-white font-bold text-lg">－</div>
+                                                <div className="w-10 h-10 bg-[#FBBC05] rounded-lg flex items-center justify-center text-white font-bold text-lg">×</div>
+                                                <div className="w-10 h-10 bg-[#34A853] rounded-lg flex items-center justify-center text-white font-bold text-lg">＝</div>
+                                            </div>
+                                        </div>
+                                        <div className="p-4 flex items-center justify-between">
+                                            <p className="text-sm font-bold text-slate-800 dark:text-slate-200">
+                                                {isAr ? 'اختر والعب' : isFr ? 'Choisir & Jouer' : 'Pick & Play'}
+                                            </p>
+                                            <div className="w-8 h-8 rounded-full border border-slate-200 dark:border-slate-600 flex items-center justify-center text-slate-500 dark:text-slate-400 group-hover:bg-[#111827] group-hover:text-white group-hover:border-[#111827] transition-all shadow-sm">
+                                                <span className={`text-lg ${isAr ? 'rotate-180' : ''}`}>→</span>
+                                            </div>
+                                        </div>
+                                    </button>
+                                    <button 
+                                        id="btn-math-quick"
+                                        data-agent-track="math_quick_play"
+                                        data-sync-metric="math_game_select"
+                                        onClick={() => navigate('/dashboard/learn/math')} 
+                                        className="group bg-white dark:bg-slate-800 rounded-3xl overflow-hidden shadow-sm hover:shadow-md transition-all border border-slate-200 dark:border-slate-700 text-left cursor-pointer"
+                                        dir={isAr ? 'rtl' : 'ltr'}
+                                    >
+                                        <div className="aspect-[16/10] bg-[#F8F9FA] dark:bg-slate-900/50 flex items-center justify-center p-6">
+                                            <div className="relative flex items-center justify-center transform group-hover:scale-105 transition-transform">
+                                                <div className="w-14 h-14 bg-[#1A73E8] rounded-2xl flex items-center justify-center text-white text-3xl shadow-md font-extrabold -rotate-6">
+                                                    ⚡
+                                                </div>
+                                                <div className="absolute -top-2 -right-3 w-8 h-8 bg-[#FBBC05] rounded-xl flex items-center justify-center text-[#111827] font-black text-xs shadow-sm rotate-12">
+                                                    30s
+                                                </div>
+                                                <div className="absolute -bottom-2 -left-3 w-8 h-8 bg-[#34A853] rounded-xl flex items-center justify-center text-white font-black text-[11px] shadow-sm -rotate-12">
+                                                    +50
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div className="p-4 flex items-center justify-between">
+                                            <p className="text-sm font-bold text-slate-800 dark:text-slate-200">
+                                                {isAr ? 'تحدي اللعب السريع' : isFr ? 'Jeu Rapide (30s)' : 'Quick Play'}
+                                            </p>
+                                            <div className="w-8 h-8 rounded-full border border-slate-200 dark:border-slate-600 flex items-center justify-center text-slate-500 dark:text-slate-400 group-hover:bg-[#111827] group-hover:text-white group-hover:border-[#111827] transition-all shadow-sm">
+                                                <span className={`text-lg ${isAr ? 'rotate-180' : ''}`}>→</span>
+                                            </div>
+                                        </div>
+                                    </button>
+                                    <button 
+                                        id="btn-math-arena"
+                                        data-agent-track="math_arena_play"
+                                        data-sync-metric="math_game_select"
+                                        onClick={() => navigate('/dashboard/learn/math')} 
+                                        className="group bg-white dark:bg-slate-800 rounded-3xl overflow-hidden shadow-sm hover:shadow-md transition-all border border-slate-200 dark:border-slate-700 text-left cursor-pointer"
+                                        dir={isAr ? 'rtl' : 'ltr'}
+                                    >
+                                        <div className="aspect-[16/10] bg-slate-50 dark:bg-slate-900/50 flex items-center justify-center p-6">
+                                            <div className="relative flex items-center justify-center transform group-hover:scale-105 transition-transform">
+                                                <div className="w-14 h-14 bg-[#EA4335] rounded-2xl flex items-center justify-center text-white text-3xl shadow-md font-extrabold rotate-6">
+                                                    🏆
+                                                </div>
+                                                <div className="absolute -top-2 -left-3 w-8 h-8 bg-[#111827] rounded-xl flex items-center justify-center text-white font-black text-[10px] shadow-sm -rotate-12">
+                                                    VS
+                                                </div>
+                                                <div className="absolute -bottom-2 -right-3 w-8 h-8 bg-[#FBBC05] rounded-xl flex items-center justify-center text-[#111827] font-black text-xs shadow-sm rotate-12">
+                                                    👑
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div className="p-4 flex items-center justify-between">
+                                            <p className="text-sm font-bold text-slate-800 dark:text-slate-200">
+                                                {isAr ? 'حلبة التنافس الرياضياتية' : isFr ? 'Arène de Mathématiques' : 'Math Arena'}
+                                            </p>
+                                            <div className="w-8 h-8 rounded-full border border-slate-200 dark:border-slate-600 flex items-center justify-center text-slate-500 dark:text-slate-400 group-hover:bg-[#111827] group-hover:text-white group-hover:border-[#111827] transition-all shadow-sm">
+                                                <span className={`text-lg ${isAr ? 'rotate-180' : ''}`}>→</span>
+                                            </div>
+                                        </div>
+                                    </button>
+                                </div>
+                            </div>
+
+                            {/* Books Section */}
+                            <div className="space-y-4">
+                                <h2 className={`text-base font-black text-[#111827] dark:text-indigo-200 uppercase tracking-wide ${isAr ? 'text-right' : 'text-left'}`}>
+                                    {isAr ? 'الكتب والقصص التفاعلية' : isFr ? 'Livres & Récits' : 'Books'}
+                                </h2>
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <button 
+                                        id="btn-smart-books"
+                                        data-agent-track="smart_books_click"
+                                        data-sync-metric="books_nav"
+                                        onClick={() => navigate('/smart-books')} 
+                                        className="group bg-white dark:bg-slate-800 rounded-3xl overflow-hidden shadow-sm hover:shadow-md transition-all border border-slate-200 dark:border-slate-700 text-left cursor-pointer"
+                                        dir={isAr ? 'rtl' : 'ltr'}
+                                    >
+                                        <div className="aspect-[16/10] overflow-hidden bg-[#fce4ec]">
+                                            <img src="/esl_books.png" alt="ESL Books" className="w-full h-full object-contain p-6 group-hover:scale-105 transition-transform duration-500" />
+                                        </div>
+                                        <div className="p-4 flex items-center justify-between">
+                                            <p className="text-sm font-bold text-[#111827] dark:text-indigo-300">
+                                                {isAr ? 'كتب تعليم الإنجليزية ESL' : isFr ? 'Livres d\'apprentissage ESL' : 'ESL Books'}
+                                            </p>
+                                            <div className="w-8 h-8 rounded-full border border-slate-200 dark:border-slate-600 flex items-center justify-center text-[#111827] dark:text-indigo-300 group-hover:bg-[#111827] group-hover:text-white group-hover:border-[#111827] transition-all shadow-sm">
+                                                <span className={`text-lg ${isAr ? 'rotate-180' : ''}`}>→</span>
+                                            </div>
+                                        </div>
+                                    </button>
+                                </div>
+                            </div>
+
+                            {/* Speaking Hub Section */}
+                            <div className="space-y-4">
+                                <h2 className={`text-base font-black text-[#111827] dark:text-indigo-200 uppercase tracking-wide ${isAr ? 'text-right' : 'text-left'}`}>
+                                    {isAr ? 'مركز المحادثة والتحدث' : isFr ? 'Hub d\'Oral & Langues' : 'Speaking Hub'}
+                                </h2>
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <button 
+                                        id="btn-speaking-hub"
+                                        data-agent-track="speaking_hub_click"
+                                        data-sync-metric="language_practice_nav"
+                                        onClick={() => navigate('/speaking-hub')} 
+                                        className="group bg-white dark:bg-slate-800 rounded-3xl overflow-hidden shadow-sm hover:shadow-md transition-all border border-slate-200 dark:border-slate-700 text-left cursor-pointer"
+                                        dir={isAr ? 'rtl' : 'ltr'}
+                                    >
+                                        <div className="aspect-[16/10] overflow-hidden bg-[#e3f2fd]">
+                                            <img src="/speaking_practice.png" alt="Practice a Language" className="w-full h-full object-contain p-4 group-hover:scale-105 transition-transform duration-500" />
+                                        </div>
+                                        <div className="p-4 flex items-center justify-between">
+                                            <p className="text-sm font-bold text-[#111827] dark:text-indigo-300">
+                                                {isAr ? 'ممارسة اللغات بصوتك' : isFr ? 'Pratiquer une Langue à l\'Oral' : 'Practice a Language'}
+                                            </p>
+                                            <div className="w-8 h-8 rounded-full border border-slate-200 dark:border-slate-600 flex items-center justify-center text-[#111827] dark:text-indigo-300 group-hover:bg-[#111827] group-hover:text-white group-hover:border-[#111827] transition-all shadow-sm">
+                                                <span className={`text-lg ${isAr ? 'rotate-180' : ''}`}>→</span>
+                                            </div>
+                                        </div>
+                                    </button>
+                                    <div className="group bg-white dark:bg-slate-800 rounded-3xl overflow-hidden shadow-sm border border-slate-200 dark:border-slate-700 text-left opacity-75 cursor-default" dir={isAr ? 'rtl' : 'ltr'}>
+                                        <div className="aspect-[16/10] overflow-hidden bg-[#e3f2fd]">
+                                            <img src="/discover_learn.png" alt="Discover & Learn" className="w-full h-full object-contain p-4" />
+                                        </div>
+                                        <div className="p-4 flex items-center justify-between">
+                                            <p className="text-sm font-bold text-slate-400">
+                                                {isAr ? 'اكتشف وتعلم' : isFr ? 'Découvrir & Apprendre' : 'Discover & Learn'}
+                                            </p>
+                                            <span className="text-xs font-bold text-red-400">
+                                                {isAr ? 'قريباً' : isFr ? 'Bientôt disponible' : 'Coming soon'}
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
 
-                        {/* MentalUP & Daily Quests Right Sidebar Section */}
+                        {/* Right Sidebar Section */}
                         <div className="space-y-6">
                             {/* Profile Card */}
                             <div className="space-y-4">
@@ -573,6 +764,41 @@ const HomeHubScreen: React.FC<HomeHubScreenProps> = ({ onNavigate, currentUser, 
                                             View Full Profile <span>→</span>
                                         </span>
                                     </div>
+                                </div>
+                            </div>
+
+                            {/* Brain Training Section */}
+                            <div className="space-y-4">
+                                <h2 className="text-base font-black text-[#111827] dark:text-indigo-200 uppercase tracking-wide">{t('brain_training')}</h2>
+                                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+                                    <button onClick={() => navigate('/brain-training')} className="group bg-white dark:bg-slate-800 rounded-3xl overflow-hidden shadow-sm hover:shadow-md transition-all border border-slate-200 dark:border-slate-700 text-left cursor-pointer">
+                                        <div className="aspect-[16/10] overflow-hidden bg-slate-100 dark:bg-slate-700">
+                                            <img src="/brain_training_challenges.png" alt="Challenges" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                                        </div>
+                                        <div className="p-4 flex items-center justify-between">
+                                            <div>
+                                                <p className="text-[10px] font-bold text-[#EA4335] uppercase">{t('brain_training')}</p>
+                                                <p className="text-sm font-bold text-slate-800 dark:text-slate-200">{t('brain_training_challenges')}</p>
+                                            </div>
+                                            <div className="w-8 h-8 rounded-full border border-slate-200 dark:border-slate-600 flex items-center justify-center text-slate-500 dark:text-slate-400 group-hover:bg-[#111827] group-hover:text-white group-hover:border-[#111827] transition-all shadow-sm">
+                                                <span className="text-lg">→</span>
+                                            </div>
+                                        </div>
+                                    </button>
+                                    <button onClick={() => navigate('/brain-training')} className="group bg-white dark:bg-slate-800 rounded-3xl overflow-hidden shadow-sm hover:shadow-md transition-all border border-slate-200 dark:border-slate-700 text-left cursor-pointer">
+                                        <div className="aspect-[16/10] overflow-hidden bg-slate-100 dark:bg-slate-700">
+                                            <img src="/brain_training_workouts.png" alt="Workouts" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                                        </div>
+                                        <div className="p-4 flex items-center justify-between">
+                                            <div>
+                                                <p className="text-[10px] font-bold text-[#EA4335] uppercase">{t('brain_training')}</p>
+                                                <p className="text-sm font-bold text-slate-800 dark:text-slate-200">{t('brain_training_workouts')}</p>
+                                            </div>
+                                            <div className="w-8 h-8 rounded-full border border-slate-200 dark:border-slate-600 flex items-center justify-center text-slate-500 dark:text-slate-400 group-hover:bg-[#111827] group-hover:text-white group-hover:border-[#111827] transition-all shadow-sm">
+                                                <span className="text-lg">→</span>
+                                            </div>
+                                        </div>
+                                    </button>
                                 </div>
                             </div>
 
@@ -671,171 +897,6 @@ const HomeHubScreen: React.FC<HomeHubScreenProps> = ({ onNavigate, currentUser, 
                                         </div>
                                     </div>
                                 </button>
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* Math Games Section */}
-                    <div className="space-y-4">
-                        <h2 className={`text-base font-black text-[#111827] dark:text-indigo-200 uppercase tracking-wide ${isAr ? 'text-right' : 'text-left'}`}>
-                            {isAr ? 'ألعاب الرياضيات التفاعلية' : isFr ? 'Jeux de Mathématiques' : 'Math Games'}
-                        </h2>
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                            <button 
-                                id="btn-math-pick"
-                                data-agent-track="math_pick_play"
-                                data-sync-metric="math_game_select"
-                                onClick={() => navigate('/dashboard/learn/math')} 
-                                className="group bg-white dark:bg-slate-800 rounded-3xl overflow-hidden shadow-sm hover:shadow-md transition-all border border-slate-200 dark:border-slate-700 text-left cursor-pointer"
-                                dir={isAr ? 'rtl' : 'ltr'}
-                            >
-                                <div className="aspect-[16/10] bg-slate-50 dark:bg-slate-900/50 flex items-center justify-center p-8">
-                                    <div className="grid grid-cols-2 gap-2 transform group-hover:scale-105 transition-transform">
-                                        <div className="w-10 h-10 bg-[#111827] rounded-lg flex items-center justify-center text-white font-bold text-lg">＋</div>
-                                        <div className="w-10 h-10 bg-[#EA4335] rounded-lg flex items-center justify-center text-white font-bold text-lg">－</div>
-                                        <div className="w-10 h-10 bg-[#FBBC05] rounded-lg flex items-center justify-center text-white font-bold text-lg">×</div>
-                                        <div className="w-10 h-10 bg-[#34A853] rounded-lg flex items-center justify-center text-white font-bold text-lg">＝</div>
-                                    </div>
-                                </div>
-                                <div className="p-4 flex items-center justify-between">
-                                    <p className="text-sm font-bold text-slate-800 dark:text-slate-200">
-                                        {isAr ? 'اختر والعب' : isFr ? 'Choisir & Jouer' : 'Pick & Play'}
-                                    </p>
-                                    <div className="w-8 h-8 rounded-full border border-slate-200 dark:border-slate-600 flex items-center justify-center text-slate-500 dark:text-slate-400 group-hover:bg-[#111827] group-hover:text-white group-hover:border-[#111827] transition-all shadow-sm">
-                                        <span className={`text-lg ${isAr ? 'rotate-180' : ''}`}>→</span>
-                                    </div>
-                                </div>
-                            </button>
-                            <button 
-                                id="btn-math-quick"
-                                data-agent-track="math_quick_play"
-                                data-sync-metric="math_game_select"
-                                onClick={() => navigate('/dashboard/learn/math')} 
-                                className="group bg-white dark:bg-slate-800 rounded-3xl overflow-hidden shadow-sm hover:shadow-md transition-all border border-slate-200 dark:border-slate-700 text-left cursor-pointer"
-                                dir={isAr ? 'rtl' : 'ltr'}
-                            >
-                                <div className="aspect-[16/10] bg-[#F8F9FA] dark:bg-slate-900/50 flex items-center justify-center p-6">
-                                    <div className="relative flex items-center justify-center transform group-hover:scale-105 transition-transform">
-                                        <div className="w-14 h-14 bg-[#1A73E8] rounded-2xl flex items-center justify-center text-white text-3xl shadow-md font-extrabold -rotate-6">
-                                            ⚡
-                                        </div>
-                                        <div className="absolute -top-2 -right-3 w-8 h-8 bg-[#FBBC05] rounded-xl flex items-center justify-center text-[#111827] font-black text-xs shadow-sm rotate-12">
-                                            30s
-                                        </div>
-                                        <div className="absolute -bottom-2 -left-3 w-8 h-8 bg-[#34A853] rounded-xl flex items-center justify-center text-white font-black text-[11px] shadow-sm -rotate-12">
-                                            +50
-                                        </div>
-                                    </div>
-                                </div>
-                                <div className="p-4 flex items-center justify-between">
-                                    <p className="text-sm font-bold text-slate-800 dark:text-slate-200">
-                                        {isAr ? 'تحدي اللعب السريع' : isFr ? 'Jeu Rapide (30s)' : 'Quick Play'}
-                                    </p>
-                                    <div className="w-8 h-8 rounded-full border border-slate-200 dark:border-slate-600 flex items-center justify-center text-slate-500 dark:text-slate-400 group-hover:bg-[#111827] group-hover:text-white group-hover:border-[#111827] transition-all shadow-sm">
-                                        <span className={`text-lg ${isAr ? 'rotate-180' : ''}`}>→</span>
-                                    </div>
-                                </div>
-                            </button>
-                            <button 
-                                id="btn-math-arena"
-                                data-agent-track="math_arena_play"
-                                data-sync-metric="math_game_select"
-                                onClick={() => navigate('/dashboard/learn/math')} 
-                                className="group bg-white dark:bg-slate-800 rounded-3xl overflow-hidden shadow-sm hover:shadow-md transition-all border border-slate-200 dark:border-slate-700 text-left cursor-pointer"
-                                dir={isAr ? 'rtl' : 'ltr'}
-                            >
-                                <div className="aspect-[16/10] bg-slate-50 dark:bg-slate-900/50 flex items-center justify-center p-6">
-                                    <div className="relative flex items-center justify-center transform group-hover:scale-105 transition-transform">
-                                        <div className="w-14 h-14 bg-[#EA4335] rounded-2xl flex items-center justify-center text-white text-3xl shadow-md font-extrabold rotate-6">
-                                            🏆
-                                        </div>
-                                        <div className="absolute -top-2 -left-3 w-8 h-8 bg-[#111827] rounded-xl flex items-center justify-center text-white font-black text-[10px] shadow-sm -rotate-12">
-                                            VS
-                                        </div>
-                                        <div className="absolute -bottom-2 -right-3 w-8 h-8 bg-[#FBBC05] rounded-xl flex items-center justify-center text-[#111827] font-black text-xs shadow-sm rotate-12">
-                                            👑
-                                        </div>
-                                    </div>
-                                </div>
-                                <div className="p-4 flex items-center justify-between">
-                                    <p className="text-sm font-bold text-slate-800 dark:text-slate-200">
-                                        {isAr ? 'حلبة التنافس الرياضياتية' : isFr ? 'Arène de Mathématiques' : 'Math Arena'}
-                                    </p>
-                                    <div className="w-8 h-8 rounded-full border border-slate-200 dark:border-slate-600 flex items-center justify-center text-slate-500 dark:text-slate-400 group-hover:bg-[#111827] group-hover:text-white group-hover:border-[#111827] transition-all shadow-sm">
-                                        <span className={`text-lg ${isAr ? 'rotate-180' : ''}`}>→</span>
-                                    </div>
-                                </div>
-                            </button>
-                        </div>
-                    </div>
-
-                    {/* Books Section */}
-                    <div className="space-y-4">
-                        <h2 className={`text-base font-black text-[#111827] dark:text-indigo-200 uppercase tracking-wide ${isAr ? 'text-right' : 'text-left'}`}>
-                            {isAr ? 'الكتب والقصص التفاعلية' : isFr ? 'Livres & Récits' : 'Books'}
-                        </h2>
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <button 
-                                id="btn-smart-books"
-                                data-agent-track="smart_books_click"
-                                data-sync-metric="books_nav"
-                                onClick={() => navigate('/smart-books')} 
-                                className="group bg-white dark:bg-slate-800 rounded-3xl overflow-hidden shadow-sm hover:shadow-md transition-all border border-slate-200 dark:border-slate-700 text-left cursor-pointer"
-                                dir={isAr ? 'rtl' : 'ltr'}
-                            >
-                                <div className="aspect-[16/10] overflow-hidden bg-[#fce4ec]">
-                                    <img src="/esl_books.png" alt="ESL Books" className="w-full h-full object-contain p-6 group-hover:scale-105 transition-transform duration-500" />
-                                </div>
-                                <div className="p-4 flex items-center justify-between">
-                                    <p className="text-sm font-bold text-[#111827] dark:text-indigo-300">
-                                        {isAr ? 'كتب تعليم الإنجليزية ESL' : isFr ? 'Livres d\'apprentissage ESL' : 'ESL Books'}
-                                    </p>
-                                    <div className="w-8 h-8 rounded-full border border-slate-200 dark:border-slate-600 flex items-center justify-center text-[#111827] dark:text-indigo-300 group-hover:bg-[#111827] group-hover:text-white group-hover:border-[#111827] transition-all shadow-sm">
-                                        <span className={`text-lg ${isAr ? 'rotate-180' : ''}`}>→</span>
-                                    </div>
-                                </div>
-                            </button>
-                        </div>
-                    </div>
-
-                    {/* Speaking Hub Section */}
-                    <div className="space-y-4">
-                        <h2 className={`text-base font-black text-[#111827] dark:text-indigo-200 uppercase tracking-wide ${isAr ? 'text-right' : 'text-left'}`}>
-                            {isAr ? 'مركز المحادثة والتحدث' : isFr ? 'Hub d\'Oral & Langues' : 'Speaking Hub'}
-                        </h2>
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <button 
-                                id="btn-speaking-hub"
-                                data-agent-track="speaking_hub_click"
-                                data-sync-metric="language_practice_nav"
-                                onClick={() => navigate('/speaking-hub')} 
-                                className="group bg-white dark:bg-slate-800 rounded-3xl overflow-hidden shadow-sm hover:shadow-md transition-all border border-slate-200 dark:border-slate-700 text-left cursor-pointer"
-                                dir={isAr ? 'rtl' : 'ltr'}
-                            >
-                                <div className="aspect-[16/10] overflow-hidden bg-[#e3f2fd]">
-                                    <img src="/speaking_practice.png" alt="Practice a Language" className="w-full h-full object-contain p-4 group-hover:scale-105 transition-transform duration-500" />
-                                </div>
-                                <div className="p-4 flex items-center justify-between">
-                                    <p className="text-sm font-bold text-[#111827] dark:text-indigo-300">
-                                        {isAr ? 'ممارسة اللغات بصوتك' : isFr ? 'Pratiquer une Langue à l\'Oral' : 'Practice a Language'}
-                                    </p>
-                                    <div className="w-8 h-8 rounded-full border border-slate-200 dark:border-slate-600 flex items-center justify-center text-[#111827] dark:text-indigo-300 group-hover:bg-[#111827] group-hover:text-white group-hover:border-[#111827] transition-all shadow-sm">
-                                        <span className={`text-lg ${isAr ? 'rotate-180' : ''}`}>→</span>
-                                    </div>
-                                </div>
-                            </button>
-                            <div className="group bg-white dark:bg-slate-800 rounded-3xl overflow-hidden shadow-sm border border-slate-200 dark:border-slate-700 text-left opacity-75 cursor-default" dir={isAr ? 'rtl' : 'ltr'}>
-                                <div className="aspect-[16/10] overflow-hidden bg-[#e3f2fd]">
-                                    <img src="/discover_learn.png" alt="Discover & Learn" className="w-full h-full object-contain p-4" />
-                                </div>
-                                <div className="p-4 flex items-center justify-between">
-                                    <p className="text-sm font-bold text-slate-400">
-                                        {isAr ? 'اكتشف وتعلم' : isFr ? 'Découvrir & Apprendre' : 'Discover & Learn'}
-                                    </p>
-                                    <span className="text-xs font-bold text-red-400">
-                                        {isAr ? 'قريباً' : isFr ? 'Bientôt disponible' : 'Coming soon'}
-                                    </span>
-                                </div>
                             </div>
                         </div>
                     </div>
