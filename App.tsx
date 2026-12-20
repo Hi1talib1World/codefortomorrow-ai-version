@@ -630,7 +630,7 @@ export default function App() {
     } : null;
 
     return (
-      <Suspense fallback={<div className="flex h-screen items-center justify-center"><div className="w-12 h-12 border-4 border-brand-600 border-t-transparent rounded-full animate-spin"></div></div>}>
+      <Suspense fallback={<SplashScreen onFinish={NOOP} />}>
         <Routes>
           <Route path="/missions" element={<Navigate to="/dashboard/missions" replace />} />
           <Route path="/" element={getRootElement()} />
