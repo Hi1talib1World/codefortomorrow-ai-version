@@ -494,7 +494,7 @@ const HomeHubScreen: React.FC<HomeHubScreenProps> = ({ onNavigate, currentUser, 
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
                         <div className="flex flex-col gap-2.5 text-left">
                             <div className="flex flex-wrap items-center gap-3">
-                                <img src="/assets/images/logo.png" alt="Code for Tomorrow" className="h-12 w-auto object-contain" />
+                                <span className="text-3xl sm:text-4xl select-none" role="img" aria-label="waving hand">👋</span>
                                 <h1 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight flex items-center flex-wrap gap-2">
                                     <span>Hello, {userName}!</span>
                                     <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-black bg-blue-500/10 text-blue-600 dark:bg-blue-950/40 dark:text-blue-300 border border-blue-500/20 select-none">
