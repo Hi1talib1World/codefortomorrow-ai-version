@@ -585,7 +585,7 @@ const Header: React.FC<HeaderProps> = ({ currentUser, onLogout, onSwitchPath, on
   };
 
   return (
-    <header className="sticky top-0 bg-[#111827] dark:bg-slate-900 px-6 py-3 z-[100] border-b border-[#1f2937] dark:border-slate-800 transition-colors text-white">
+    <header className="sticky top-0 bg-white dark:bg-slate-900 px-6 py-3 z-[100] border-b border-slate-200 dark:border-slate-800 transition-colors text-slate-900 dark:text-white shadow-xs">
       <DbSetupGuide
         isOpen={isDbGuideOpen}
         onClose={() => setIsDbGuideOpen(false)}
@@ -598,7 +598,7 @@ const Header: React.FC<HeaderProps> = ({ currentUser, onLogout, onSwitchPath, on
           {/* App Launcher (Bento/Grid Menu icon) */}
           <button 
             onClick={() => navigate('/portals')}
-            className="p-2 hover:bg-white/10 dark:hover:bg-slate-800 rounded-lg text-slate-300 hover:text-white transition-colors cursor-pointer hidden sm:block"
+            className="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer hidden sm:block"
           >
             <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
               <path d="M4 4h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 10h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 16h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4z" />
@@ -612,7 +612,7 @@ const Header: React.FC<HeaderProps> = ({ currentUser, onLogout, onSwitchPath, on
               alt="Code for Tomorrow" 
               className="w-[42px] h-[42px] object-contain block shrink-0 transition-transform group-hover:scale-105" 
             />
-            <span className="text-xl font-extrabold text-white leading-none tracking-tight group-hover:text-sky-300 transition-colors">Code for Tomorrow</span>
+            <span className="text-xl font-extrabold text-slate-900 dark:text-white leading-none tracking-tight group-hover:text-[#0056D2] dark:group-hover:text-sky-300 transition-colors">Code for Tomorrow</span>
           </div>
 
           {/* Explore Dropdown */}
@@ -627,10 +627,10 @@ const Header: React.FC<HeaderProps> = ({ currentUser, onLogout, onSwitchPath, on
               </button>
 
               {isExploreOpen && (
-                <div className="absolute top-full left-0 mt-3 w-[460px] bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl p-6 z-[150] grid grid-cols-2 gap-6 animate-[fade-in_0.2s_ease-out]">
+                <div className="absolute top-full left-0 mt-3 w-[460px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl p-6 z-[150] grid grid-cols-2 gap-6 animate-[fade-in_0.2s_ease-out]">
                   {/* Column 1: Ecosystem Portals */}
                   <div className="flex flex-col gap-3">
-                    <h3 className="text-xs font-black uppercase tracking-wider text-slate-500 border-b border-slate-800 pb-2">
+                    <h3 className="text-xs font-black uppercase tracking-wider text-slate-500 border-b border-slate-200 dark:border-slate-800 pb-2">
                       {texts.portals}
                     </h3>
                     <div className="flex flex-col gap-1">
@@ -643,10 +643,10 @@ const Header: React.FC<HeaderProps> = ({ currentUser, onLogout, onSwitchPath, on
                               setActiveView(item.id as DashboardView);
                               setIsExploreOpen(false);
                             }}
-                            className={`flex items-center px-3 py-2 rounded-xl text-left text-sm font-bold transition-all w-full cursor-pointer hover:bg-slate-800/80 ${
+                            className={`flex items-center px-3 py-2 rounded-xl text-left text-sm font-bold transition-all w-full cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-800/80 ${
                               isActive
-                                ? 'text-blue-400 bg-slate-850'
-                                : 'text-slate-300 hover:text-white'
+                                ? 'text-[#0056D2] dark:text-blue-400 bg-blue-50 dark:bg-slate-850'
+                                : 'text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                             }`}
                           >
                             <span>{item.label}</span>
@@ -658,7 +658,7 @@ const Header: React.FC<HeaderProps> = ({ currentUser, onLogout, onSwitchPath, on
 
                   {/* Column 2: Platform & Settings */}
                   <div className="flex flex-col gap-3">
-                    <h3 className="text-xs font-black uppercase tracking-wider text-slate-500 border-b border-slate-800 pb-2">
+                    <h3 className="text-xs font-black uppercase tracking-wider text-slate-500 border-b border-slate-200 dark:border-slate-800 pb-2">
                       {texts.resourcesAndMore}
                     </h3>
                     <div className="flex flex-col gap-1">
@@ -676,12 +676,12 @@ const Header: React.FC<HeaderProps> = ({ currentUser, onLogout, onSwitchPath, on
                               }
                               setIsExploreOpen(false);
                             }}
-                            className={`flex items-center px-3 py-2 rounded-xl text-left text-sm font-bold transition-all w-full cursor-pointer hover:bg-slate-800/80 ${
+                            className={`flex items-center px-3 py-2 rounded-xl text-left text-sm font-bold transition-all w-full cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-800/80 ${
                               isActive
-                                ? 'text-blue-400 bg-slate-850'
+                                ? 'text-[#0056D2] dark:text-blue-400 bg-blue-50 dark:bg-slate-850'
                                 : isLogout
-                                  ? 'text-red-400 hover:bg-red-950/20'
-                                  : 'text-slate-305 hover:text-white'
+                                  ? 'text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/20'
+                                  : 'text-slate-700 dark:text-slate-305 hover:text-slate-900 dark:hover:text-white'
                             }`}
                           >
                             <span>{item.label}</span>
@@ -701,8 +701,8 @@ const Header: React.FC<HeaderProps> = ({ currentUser, onLogout, onSwitchPath, on
               onClick={() => setActiveView('learn')}
               className={`px-3 py-2 rounded-lg font-bold text-sm transition-all cursor-pointer ${
                 activeView === 'learn'
-                  ? 'text-blue-450 font-extrabold'
-                  : 'text-slate-300 hover:text-white hover:bg-white/10 dark:hover:bg-slate-800'
+                  ? 'text-[#0056D2] dark:text-blue-450 font-extrabold'
+                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800'
               }`}
             >
               {texts.myLearning}
@@ -712,7 +712,7 @@ const Header: React.FC<HeaderProps> = ({ currentUser, onLogout, onSwitchPath, on
 
         {/* Center: Search Bar (Interactive & Coursera Styled) */}
         <div ref={searchRef} className="flex-1 max-w-md mx-6 hidden md:block relative">
-          <div className="relative flex items-center w-full bg-slate-950/60 border border-slate-800 rounded-full py-1.5 pl-4 pr-10 shadow-inner group focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-500/20 transition-all duration-300">
+          <div className="relative flex items-center w-full bg-slate-100 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 rounded-full py-1.5 pl-4 pr-10 shadow-inner group focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-500/20 transition-all duration-300">
             <input
               type="text"
               value={searchQuery}
@@ -722,7 +722,7 @@ const Header: React.FC<HeaderProps> = ({ currentUser, onLogout, onSwitchPath, on
               }}
               onFocus={() => setIsSearchOpen(true)}
               placeholder={texts.searchPlaceholder}
-              className="w-full bg-transparent text-sm text-slate-100 placeholder-slate-500 focus:outline-none font-medium pr-6 border-none ring-0 outline-none"
+              className="w-full bg-transparent text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none font-medium pr-6 border-none ring-0 outline-none"
             />
             {searchQuery && (
               <button
@@ -730,7 +730,7 @@ const Header: React.FC<HeaderProps> = ({ currentUser, onLogout, onSwitchPath, on
                   setSearchQuery('');
                   setIsSearchOpen(false);
                 }}
-                className="absolute right-10 text-slate-400 hover:text-white cursor-pointer p-1"
+                className="absolute right-10 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer p-1"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -748,9 +748,9 @@ const Header: React.FC<HeaderProps> = ({ currentUser, onLogout, onSwitchPath, on
 
           {/* Search Results Dropdown Panel */}
           {isSearchOpen && searchQuery.trim().length > 0 && (
-            <div className="absolute top-full mt-2 left-0 right-0 bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl p-3 z-50 animate-[fade-in_0.2s_ease-out] overflow-hidden">
-              <div className="flex items-center justify-between px-3 py-1.5 border-b border-slate-800 mb-2">
-                <span className="text-[10px] font-black uppercase text-slate-400 tracking-wider">
+            <div className="absolute top-full mt-2 left-0 right-0 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl p-3 z-50 animate-[fade-in_0.2s_ease-out] overflow-hidden">
+              <div className="flex items-center justify-between px-3 py-1.5 border-b border-slate-200 dark:border-slate-800 mb-2">
+                <span className="text-[10px] font-black uppercase text-slate-500 dark:text-slate-400 tracking-wider">
                   {texts.searchResults} ({searchResults.length})
                 </span>
               </div>
@@ -775,9 +775,9 @@ const Header: React.FC<HeaderProps> = ({ currentUser, onLogout, onSwitchPath, on
                           }
                         }
                       }}
-                      className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition-all hover:bg-slate-800/80 cursor-pointer group"
+                      className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition-all hover:bg-slate-100 dark:hover:bg-slate-800/80 cursor-pointer group"
                     >
-                      <div className="w-8 h-8 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center text-sm shrink-0 group-hover:border-blue-500/50">
+                      <div className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-sm shrink-0 group-hover:border-blue-500/50">
                         {item.icon?.startsWith('/') ? (
                           <img src={item.icon} alt="" className="w-5 h-5 object-contain" />
                         ) : (
@@ -785,15 +785,15 @@ const Header: React.FC<HeaderProps> = ({ currentUser, onLogout, onSwitchPath, on
                         )}
                       </div>
                       <div className="flex flex-col min-w-0 flex-1">
-                        <span className="text-xs font-bold text-white group-hover:text-blue-400 transition-colors truncate">
+                        <span className="text-xs font-bold text-slate-900 dark:text-white group-hover:text-[#0056D2] dark:group-hover:text-blue-400 transition-colors truncate">
                           {item.title}
                         </span>
-                        <span className="text-[10px] font-medium text-slate-400 truncate mt-0.5">
+                        <span className="text-[10px] font-medium text-slate-500 dark:text-slate-400 truncate mt-0.5">
                           {item.subtitle}
                         </span>
                       </div>
                       <span className={`text-[9px] font-black px-2 py-0.5 rounded-md uppercase tracking-wider ${
-                        item.type === 'path' ? 'bg-blue-500/20 text-blue-400' : 'bg-emerald-500/20 text-emerald-400'
+                        item.type === 'path' ? 'bg-blue-500/15 dark:bg-blue-500/20 text-[#0056D2] dark:text-blue-400' : 'bg-emerald-500/15 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400'
                       }`}>
                         {item.type}
                       </span>
@@ -802,7 +802,7 @@ const Header: React.FC<HeaderProps> = ({ currentUser, onLogout, onSwitchPath, on
                 </div>
               ) : (
                 <div className="px-4 py-6 text-center text-xs text-slate-500 font-semibold select-none">
-                  {texts.noSearchResults} "<span className="text-slate-300">{searchQuery}</span>"
+                  {texts.noSearchResults} "<span className="text-slate-900 dark:text-slate-300">{searchQuery}</span>"
                 </div>
               )}
             </div>
@@ -818,7 +818,7 @@ const Header: React.FC<HeaderProps> = ({ currentUser, onLogout, onSwitchPath, on
           {/* Theme Toggle — Animated Pill */}
           <button
             onClick={toggleTheme}
-            className={`relative w-[52px] h-[28px] rounded-full transition-all duration-500 ease-in-out flex items-center cursor-pointer shrink-0 border focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-offset-[#111827] ${
+            className={`relative w-[52px] h-[28px] rounded-full transition-all duration-500 ease-in-out flex items-center cursor-pointer shrink-0 border focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-offset-white dark:focus:ring-offset-[#111827] ${
               theme === 'light'
                 ? 'bg-gradient-to-r from-amber-400 to-orange-400 border-amber-500/30 focus:ring-amber-400/50'
                 : 'bg-gradient-to-r from-indigo-600 to-violet-700 border-indigo-400/30 focus:ring-indigo-400/50'
@@ -879,14 +879,14 @@ const Header: React.FC<HeaderProps> = ({ currentUser, onLogout, onSwitchPath, on
             <select
               value={language}
               onChange={handleLanguageChange}
-              className="appearance-none bg-white/10 text-slate-100 dark:bg-slate-700 dark:text-slate-200 rounded-full pl-4 pr-10 py-2 font-bold focus:outline-none focus:ring-2 focus:ring-[#111827]/50 transition-all border border-white/10 dark:border-slate-600 text-sm cursor-pointer hover:bg-white/20 dark:hover:bg-slate-600"
+              className="appearance-none bg-slate-100 text-slate-800 dark:bg-slate-700 dark:text-slate-200 rounded-full pl-4 pr-10 py-2 font-bold focus:outline-none focus:ring-2 focus:ring-[#0056D2]/30 dark:focus:ring-[#111827]/50 transition-all border border-slate-200 dark:border-slate-600 text-sm cursor-pointer hover:bg-slate-200 dark:hover:bg-slate-600"
               aria-label="Select language"
             >
               <option value={Language.EN} className="text-black dark:text-white">EN</option>
               <option value={Language.FR} className="text-black dark:text-white">FR</option>
               <option value={Language.AR} className="text-black dark:text-white">AR</option>
             </select>
-            <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-slate-300 dark:text-slate-500">
+            <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-slate-600 dark:text-slate-500">
               <svg className="h-4 w-4 fill-current" viewBox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" /></svg>
             </div>
           </div>
@@ -898,7 +898,7 @@ const Header: React.FC<HeaderProps> = ({ currentUser, onLogout, onSwitchPath, on
               className={`w-10 h-10 rounded-full overflow-hidden border-2 transition-all hover:scale-105 duration-200 cursor-pointer shrink-0 aspect-square ${
                 isProfileMenuOpen || activeView === 'profile'
                   ? 'border-[#FBBF24] ring-2 ring-[#FBBF24]/20'
-                  : 'border-white/10 hover:border-white/30 dark:border-slate-600 dark:hover:border-slate-500'
+                  : 'border-slate-200 hover:border-slate-300 dark:border-slate-600 dark:hover:border-slate-500'
               }`}
               title="Profile Menu"
             >
@@ -911,11 +911,11 @@ const Header: React.FC<HeaderProps> = ({ currentUser, onLogout, onSwitchPath, on
             </button>
 
             {isProfileMenuOpen && (
-              <div className={`absolute top-full mt-3 w-56 bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl p-3 z-50 animate-[fade-in_0.2s_ease-out] ${language === Language.AR ? 'left-0 right-auto origin-top-left' : 'right-0 origin-top-right'}`}>
+              <div className={`absolute top-full mt-3 w-56 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl p-3 z-50 animate-[fade-in_0.2s_ease-out] ${language === Language.AR ? 'left-0 right-auto origin-top-left' : 'right-0 origin-top-right'}`}>
                 
                 {/* Header User Info */}
-                <div className="px-3 py-2 border-b border-slate-800 mb-2 flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-full overflow-hidden border border-slate-700 shrink-0">
+                <div className="px-3 py-2 border-b border-slate-200 dark:border-slate-800 mb-2 flex items-center gap-3">
+                  <div className="w-8 h-8 rounded-full overflow-hidden border border-slate-200 dark:border-slate-700 shrink-0">
                     <img
                       src={currentUser.profilePictureUrl || 'https://ui-avatars.com/api/?name=U&background=random'}
                       alt=""
@@ -923,8 +923,8 @@ const Header: React.FC<HeaderProps> = ({ currentUser, onLogout, onSwitchPath, on
                     />
                   </div>
                   <div className="flex flex-col min-w-0">
-                    <span className="text-xs font-black text-white truncate">{currentUser.name || 'Coder'}</span>
-                    <span className="text-[10px] font-bold text-slate-400 truncate">{currentUser.email || 'Student'}</span>
+                    <span className="text-xs font-black text-slate-900 dark:text-white truncate">{currentUser.name || 'Coder'}</span>
+                    <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 truncate">{currentUser.email || 'Student'}</span>
                   </div>
                 </div>
 
@@ -936,11 +936,11 @@ const Header: React.FC<HeaderProps> = ({ currentUser, onLogout, onSwitchPath, on
                       if (setActiveView) setActiveView('profile');
                       setIsProfileMenuOpen(false);
                     }}
-                    className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left text-sm font-bold transition-all w-full cursor-pointer hover:bg-slate-800/80 ${
-                      activeView === 'profile' ? 'text-blue-400 bg-slate-850' : 'text-slate-200 hover:text-white'
+                    className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left text-sm font-bold transition-all w-full cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-800/80 ${
+                      activeView === 'profile' ? 'text-[#0056D2] dark:text-blue-400 bg-blue-50 dark:bg-slate-850' : 'text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white'
                     }`}
                   >
-                    <UserIcon className="w-4 h-4 text-blue-400" />
+                    <UserIcon className="w-4 h-4 text-[#0056D2] dark:text-blue-400" />
                     <span>{texts.profile}</span>
                   </button>
 
@@ -950,12 +950,12 @@ const Header: React.FC<HeaderProps> = ({ currentUser, onLogout, onSwitchPath, on
                       if (setActiveView) setActiveView('messages');
                       setIsProfileMenuOpen(false);
                     }}
-                    className={`flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-sm font-bold transition-all w-full cursor-pointer hover:bg-slate-800/80 ${
-                      activeView === 'messages' ? 'text-blue-400 bg-slate-850' : 'text-slate-200 hover:text-white'
+                    className={`flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-sm font-bold transition-all w-full cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-800/80 ${
+                      activeView === 'messages' ? 'text-[#0056D2] dark:text-blue-400 bg-blue-50 dark:bg-slate-850' : 'text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white'
                     }`}
                   >
                     <div className="flex items-center gap-2.5">
-                      <MessageSquare className="w-4 h-4 text-emerald-400" />
+                      <MessageSquare className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                       <span>{texts.messages}</span>
                     </div>
                     {unreadMessagesCount > 0 && (
@@ -969,10 +969,10 @@ const Header: React.FC<HeaderProps> = ({ currentUser, onLogout, onSwitchPath, on
                   <div className="flex flex-col">
                     <button
                       onClick={() => setShowNotifSubmenu(prev => !prev)}
-                      className="flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-sm font-bold transition-all w-full cursor-pointer hover:bg-slate-800/80 text-slate-200 hover:text-white"
+                      className="flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-sm font-bold transition-all w-full cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white"
                     >
                       <div className="flex items-center gap-2.5">
-                        <Bell className="w-4 h-4 text-purple-400" />
+                        <Bell className="w-4 h-4 text-purple-600 dark:text-purple-400" />
                         <span>{texts.notifications}</span>
                       </div>
                       {unreadCount > 0 && (
@@ -983,13 +983,13 @@ const Header: React.FC<HeaderProps> = ({ currentUser, onLogout, onSwitchPath, on
                     </button>
 
                     {showNotifSubmenu && (
-                      <div className="mt-2 p-2.5 bg-slate-950/80 rounded-xl border border-slate-800 space-y-2 max-h-56 overflow-y-auto">
-                        <div className="flex justify-between items-center pb-1.5 border-b border-slate-800">
-                          <span className="text-[10px] font-extrabold text-slate-400 uppercase">{texts.notifications}</span>
+                      <div className="mt-2 p-2.5 bg-slate-50 dark:bg-slate-950/80 rounded-xl border border-slate-200 dark:border-slate-800 space-y-2 max-h-56 overflow-y-auto">
+                        <div className="flex justify-between items-center pb-1.5 border-b border-slate-200 dark:border-slate-800">
+                          <span className="text-[10px] font-extrabold text-slate-500 dark:text-slate-400 uppercase">{texts.notifications}</span>
                           {unreadCount > 0 && (
                             <button
                               onClick={handleMarkAllRead}
-                              className="text-[9px] font-black text-cyan-400 hover:underline cursor-pointer"
+                              className="text-[9px] font-black text-cyan-600 dark:text-cyan-400 hover:underline cursor-pointer"
                             >
                               {texts.markAllRead}
                             </button>
@@ -1001,18 +1001,18 @@ const Header: React.FC<HeaderProps> = ({ currentUser, onLogout, onSwitchPath, on
                             <div
                               key={n._id}
                               onClick={() => handleMarkAsRead(n._id)}
-                              className={`p-2 rounded-lg flex items-start gap-2 text-xs transition-colors hover:bg-slate-800/60 cursor-pointer relative ${!n.read ? 'bg-blue-950/20' : ''}`}
+                              className={`p-2 rounded-lg flex items-start gap-2 text-xs transition-colors hover:bg-slate-100 dark:hover:bg-slate-800/60 cursor-pointer relative ${!n.read ? 'bg-blue-50 dark:bg-blue-950/20' : ''}`}
                             >
                               <div className="mt-0.5 shrink-0">
                                 {getNotificationIcon(n.type)}
                               </div>
                               <div className="flex-1 min-w-0">
-                                <p className="font-bold text-white text-[11px] leading-tight">{n.title}</p>
-                                <p className="text-[10px] text-slate-400 leading-tight mt-0.5">{n.message}</p>
+                                <p className="font-bold text-slate-900 dark:text-white text-[11px] leading-tight">{n.title}</p>
+                                <p className="text-[10px] text-slate-500 dark:text-slate-400 leading-tight mt-0.5">{n.message}</p>
                               </div>
                               <button
                                 onClick={(e) => handleDeleteNotification(n._id, e)}
-                                className="text-slate-500 hover:text-red-400 p-0.5 cursor-pointer shrink-0"
+                                className="text-slate-400 dark:text-slate-500 hover:text-red-500 dark:hover:text-red-400 p-0.5 cursor-pointer shrink-0"
                               >
                                 <Trash2 className="w-3 h-3" />
                               </button>
